@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: deepseek-ai-chat
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: JWT_PASSWORD
+        generateValue: true
+      - key: MONGO_URL
+        sync: false
